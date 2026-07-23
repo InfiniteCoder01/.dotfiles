@@ -1,11 +1,10 @@
 { wakatime-ls, pkgs, ... }:
 {
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = with pkgs.unstable; [
     # CLI Tools
     starship
     kitty
     any-nix-shell
-    cntr
 
     eza
     yazi
@@ -24,7 +23,7 @@
     ffmpeg
     kew
     graphicsmagick
-    warp-plus
+    tealdeer
 
     zip
     unzip
@@ -43,18 +42,16 @@
     helix
     vscode
     arduino-ide
-
+    simulide
     cloc
 
-    # Apps
+    # home
     firefox
-    qpwgraph
-    tigervnc
     libreoffice
     audacity
 
     godot
-    # luanti
+    # luanti-client
     prismlauncher
     (retroarch.withCores (cores: with cores; [
       mgba
@@ -73,13 +70,13 @@
 
     # Social
     telegram-desktop
-    discord
 
     # Libraries, environments and build systems
     wakatime-ls.packages.${pkgs.stdenv.hostPlatform.system}.default
     gnumake gdb
 
     clang clang-tools pkgconf
+    kdePackages.qtdeclarative
     rustup
     zig zls
     bun typescript-language-server
@@ -91,21 +88,12 @@
 
     steam-run
     appimage-run
-    wineWowPackages.full
 
-    avrdude
-    android-tools
-
-    claude-code
-    litellm
-
-    kdePackages.breeze
-    kdePackages.breeze-gtk
+    opencode
   ];
 
   environment.sessionVariables = {
     JAVA_HOME = "${pkgs.javaPackages.compiler.openjdk25}";
-    VSCODE_PORTABLE = "$XDG_DATA_HOME/vscode";
   };
 
   services.ollama = {
@@ -116,11 +104,12 @@
   programs.obs-studio = {
     enable = true;
     enableVirtualCamera = true;
-    plugins = with pkgs.obs-studio-plugins; [
+    plugins = with pkgs.unstable.obs-studio-plugins; [
       obs-multi-rtmp
       advanced-scene-switcher
       obs-move-transition
     ];
+    package = pkgs.unstable.obs-studio;
   };
 
   services.printing.enable = true;
@@ -139,14 +128,15 @@
         configFile = ./kanata.kbd;
       };
     };
+    package = pkgs.unstable.kanata;
   };
 
   services.udev.packages = [ 
-    pkgs.platformio-core.udev
+    pkgs.unstable.platformio-core.udev
   ];
 
   # Some fonts
-  fonts.packages = with pkgs.nerd-fonts; [
+  fonts.packages = with pkgs.unstable.nerd-fonts; [
     pkgs.commit-mono
     commit-mono
     profont

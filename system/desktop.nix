@@ -9,16 +9,27 @@ rec {
     swaybg
     swaynotificationcenter
 
+    # Themes
+    qogir-kde
+    qogir-theme
+    papirus-icon-theme
+
+    # Config tools
+    nwg-look # GTK
+    # Kvantum & qtct for QT 
+    # I know config files are a bit all over the place, I should probably
+    # make a single config app using quickshell or something...
+
     # Opinioated (probably shouldn't be forced, you can remove them)
-    lxappearance
+    nautilus
     kdePackages.gwenview
     mpv
   ];
 
   qt = {
     enable = true;
-    style = "adwaita";
-    platformTheme = "gnome";
+    platformTheme = "qt5ct";
+    style = "kvantum";
   };
 
   environment.sessionVariables = rec {
@@ -33,6 +44,7 @@ rec {
     PATH = ["${XDG_BIN_HOME}"];
 
     # XDG base directory patches
+    # (See https://wiki.archlinux.org/title/XDG_Base_Directory for more)
     CARGO_HOME = "${XDG_DATA_HOME}/cargo";
     RUSTUP_HOME = "${XDG_DATA_HOME}/rustup";
     WAKATIME_HOME = "${XDG_CONFIG_HOME}/wakatime";
@@ -41,7 +53,11 @@ rec {
     _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${XDG_CONFIG_HOME}/java";
     WORKON_HOME = "${XDG_DATA_HOME}/virtualenvs";
     XDG_CONFIG_DIR = XDG_CONFIG_HOME; # PulseAudio
+    CLAUDE_CONFIG_DIR = "${XDG_CONFIG_HOME}/claude";
+    VSCODE_PORTABLE = "${XDG_DATA_HOME}/vscode";
+    PLATFORMIO_CORE_DIR = "${XDG_DATA_HOME}/platformio";
   };
+  nix.settings.use-xdg-base-directories = true;
 
   services.dbus.enable = true;
   xdg.portal = {
@@ -83,6 +99,5 @@ rec {
     "video/x-msvideo" = "mpv.desktop";
     "video/x-flv" = "mpv.desktop";
     "application/x-mpegurl" = "mpv.desktop";
-    "x-scheme-handler/discord" = "legcord.desktop";
   };
 }

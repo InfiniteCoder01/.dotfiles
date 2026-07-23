@@ -1,6 +1,6 @@
 import sys
 
-$PATH.insert(0, "/home/infinitecoder/.dotfiles/xonsh/venv/bin")
+$PATH.insert($PATH.index('/run/current-system/sw/bin'), "/home/infinitecoder/.dotfiles/xonsh/venv/bin")
 $PATH.append($CARGO_HOME + "/bin")
 
 from xonsh.tools import register_custom_style

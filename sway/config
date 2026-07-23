@@ -1,10 +1,3 @@
-exec_always {
-  dconf write /org/gnome/desktop/interface/gtk-theme "'Qogir'"
-  dconf write /org/gnome/desktop/interface/icon-theme "'Qogir'"
-  dconf write /org/gnome/desktop/interface/gtk-application-prefer-dark-theme true
-  dconf write /org/gnome/desktop/interface/cursor-theme "'Future-cyan-cursors'"
-}
-
 seat seat0 xcursor_theme Future-cyan-cursors 32
 
 set $mod Mod4
@@ -91,14 +84,21 @@ bar {
 }
 
 ### Startup
-exec wl-clip-persist --clipboard regular
-exec ulauncher --hide-window
-exec udiskie --automount --notify
-exec swaync
+exec_always pgrep -x wl-clip-persist || wl-clip-persist --clipboard regular
+exec_always pgrep ulauncher || ulauncher --hide-window
+exec_always pgrep udiskie || udiskie --automount --notify
+exec_always pgrep swaync || swaync
+exec_always [ -z "$(swaymsg -t get_tree | grep -F '"app_id": "bgterm"')" ] && kitty --app-id=bgterm
 
 for_window {
     [app_id="ulauncher"] border none; shadows disable
     [class="chatry"] floating enable, sticky enable, resize set width 1920 height 1080, move absolute position 1024 0
+    [title="Picture-in-Picture"] floating enable, sticky enable
+    [title="Kvantum Manager"] floating enable
+    [title="nwg-look"] floating enable
+    [title="(?:Open|Save) (?:File|Folder|As)"] floating enable, resize set width 1030 height 710
+    [title="(?:Qt5|Qt6) Configuration Tool"] floating enable
+    [app_id="bgterm"] move position center, resize set 80ppt 80ppt, move scratchpad
 }
 
 assign [class="chatry"] output eDP-1
@@ -111,8 +111,7 @@ bindsym --to-code {
     ## Apps
     $mod+T exec kitty
     $mod+R exec ulauncher-toggle
-    F12 exec kitten panel -1 --toggle-visibility --focus-policy exclusive -c ~/.config/kitty/toggleterm.conf --layer overlay --edge center-sized --lines 30 --columns 96
-    $mod+E exec kitty yazi
+    $mod+E exec nautilus
     Mod4+Shift+S exec shotman --capture region --copy
     $mod+Q kill
     $mod+Shift+C reload
@@ -122,6 +121,7 @@ bindsym --to-code {
     ## Layouts
     $mod+F floating toggle
     $mod+D focus mode_toggle
+    $mod+S sticky toggle
 
     # $mod+G gaps right current set 450; gaps bottom current set 100
     $mod+G gaps bottom current set 100
@@ -179,6 +179,7 @@ bindsym --to-code {
     ## Scratchpad
     $mod+Shift+minus move scratchpad
     $mod+minus scratchpad show
+    $mod+0 move position center, resize set 80ppt 80ppt
 
     ## Utilities
     # Special keys to adjust volume via PulseAudio

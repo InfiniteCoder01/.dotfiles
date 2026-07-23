@@ -59,7 +59,7 @@
       };
       dynamicBoost.enable = true;
       nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.beta;
+      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
       prime = {
         sync.enable = true;
         nvidiaBusId = "PCI:1:0:0";
