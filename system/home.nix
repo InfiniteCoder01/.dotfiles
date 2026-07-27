@@ -58,38 +58,35 @@
     ]))
 
     # Art
-    aseprite
-    krita
-    inkscape
-    blender
-    blockbench
-    freecad
+    # aseprite
+    # krita
+    # inkscape
+    # blender
+    # blockbench
+    # freecad
 
-    prusa-slicer
-    lmms
-
-    # Social
-    telegram-desktop
+    # prusa-slicer
+    # lmms
 
     # Libraries, environments and build systems
-    wakatime-ls.packages.${pkgs.stdenv.hostPlatform.system}.default
-    gnumake gdb
+    # wakatime-ls.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # gnumake gdb
 
-    clang clang-tools pkgconf
-    kdePackages.qtdeclarative
-    rustup
-    zig zls
-    bun typescript-language-server
-    javaPackages.compiler.openjdk25 maven jdt-language-server
-    lua54Packages.lua lua-language-server
+    # clang clang-tools pkgconf
+    # kdePackages.qtdeclarative
+    # rustup
+    # zig zls
+    # bun typescript-language-server
+    # javaPackages.compiler.openjdk25 maven jdt-language-server
+    # lua54Packages.lua lua-language-server
     bash-language-server
-    nil
+    # nil
     (python3.withPackages (ps: with ps; [ numpy ])) pyright
 
-    steam-run
-    appimage-run
+    # steam-run
+    # appimage-run
 
-    opencode
+    # opencode
   ];
 
   environment.sessionVariables = {
@@ -108,6 +105,7 @@
       obs-multi-rtmp
       advanced-scene-switcher
       obs-move-transition
+      obs-source-record
     ];
     package = pkgs.unstable.obs-studio;
   };
