@@ -1,30 +1,16 @@
-[language-server.wakatime]
-command = "wakatime-ls"
+use-grammars = { only = [ "c3" ] }
 
-[language-server.steel-language-server]
-command = "steel-language-server"
-args = []
+[language-server]
+wakatime = { command = "wakatime-ls" }
+steel-language-server = { command = "steel-language-server" }
+pyright = { command = "pyright-langserver", args = ["--stdio"] }
+asm-lsp = { command = "asm-lsp" }
+rust-analyzer = { config = { rustc.source = "discover" } }
+jdtls = { command = "jdtls-wrapper" }
 
-[language-server.pyright]
-command = "pyright-langserver"
-args = ["--stdio"]
-config = {}
-
-[language-server.asm-lsp]
-command = "asm-lsp"
-args = []
-
-[language-server.rust-analyzer]
-config = { rustc.source = "discover" }
-
-[language-server.jdtls]
-command = "jdtls-wrapper"
-# args = ["--jvm-arg=-javaagent:/lombok.jar"]
-
-[language-server.jdtls.config]
-java.inlayHints.parameterNames.enabled = "all"
-extendedClientCapabilities.classFileContentsSupport = true
-
+# [language-server.jdtls.config]
+# java.inlayHints.parameterNames.enabled = "all"
+# extendedClientCapabilities.classFileContentsSupport = true
 
 [[language]]
 name = "scheme"
@@ -101,3 +87,24 @@ source = { git = "https://github.com/misode/tree-sitter-mcfunction", rev = "mast
 name = "mcfunction"
 scope = "source.mcfunction"
 file-types = ["mcfunction"]
+
+[[grammar]]
+name = "c3"
+[grammar.source]
+git = "https://github.com/c3lang/tree-sitter-c3.git"
+rev = "main"
+
+[[language]]
+name = "c3"
+scope = "source.c3"
+file-types = ["c3", "c3i"]
+roots = ["project.json"]
+comment-token = "//"
+language-servers = ["c3-lsp"] #if you want LSP support
+[language.block-comment-tokens]
+end = "*/"
+start = "/*"
+
+#LSP support
+[language-server.c3-lsp]
+command = "c3-lsp"

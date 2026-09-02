@@ -19,4 +19,4 @@ esc = ["collapse_selection", "keep_primary_selection"]
 C-h = ":bp"
 C-l = ":bn"
 # C-x = ["game-of-life"]
-C-s = "@*%s<ret>"
+C-x = "@*%s<ret>"

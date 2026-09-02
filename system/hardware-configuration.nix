@@ -26,14 +26,8 @@
 
   fileSystems."/home" =
     {
-      device = "/dev/disk/by-uuid/52a67f84-3453-44bf-839e-7d3aaf7e01cb";
+      device = "/dev/disk/by-label/Home";
       fsType = "ext4";
-    };
-
-  fileSystems."/mnt/D" =
-    {
-      device = "/dev/disk/by-label/D";
-      fsType = "ntfs";
     };
 
   fileSystems."/mnt/Dev" =

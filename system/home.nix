@@ -24,6 +24,7 @@
     kew
     graphicsmagick
     tealdeer
+    smem
 
     zip
     unzip
@@ -42,6 +43,7 @@
     helix
     vscode
     arduino-ide
+    platformio
     simulide
     cloc
 
@@ -81,7 +83,7 @@
     lua54Packages.lua lua-language-server
     bash-language-server
     nil
-    (python3.withPackages (ps: with ps; [ numpy ])) pyright
+    (python3.withPackages (ps: with ps; [ numpy ])) pyright ruff
 
     steam-run
     appimage-run
