@@ -1,0 +1,15 @@
+# Author: Leah Neukirchen <leah@vuxu.org>
+
+"ui.cursor" = { bg = "yellow", fg = "black" }
+"ui.cursor.primary" = { bg = "green", fg = "black" }
+"ui.selection" = { fg = "green", modifiers = ["bold"] }
+"ui.statusline" = { fg = "white", bg = "black" }
+"ui.statusline.inactive" = { fg = "gray", bg = "black" }
+"ui.cursor.match" = { fg = "green" }
+"ui.popup" = { bg = "black" }
+"info" = { bg = "black" }
+
+[palette]
+"black" = "#000000"
+"white" = "#ffffff"
+# "green" = "#00ff00"

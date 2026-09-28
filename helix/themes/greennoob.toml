@@ -1,0 +1,5 @@
+inherits = "geennoob"
+
+[palette]
+"bg" = "#000000"
+"fg" = "#00ff00"

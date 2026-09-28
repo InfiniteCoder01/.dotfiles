@@ -1,0 +1,36 @@
+"ui.background" = { bg = "bg", fg = "fg" }
+"ui.text" = "fg"
+"ui.cursor" = { bg = "fg", fg = "bg" }
+"ui.cursorline" = { bg = "#111111" }
+"ui.selection" = { modifiers = ["crossed_out"] }
+"ui.linenr" = "fg"
+"ui.linenr.selected" = "fg"
+"ui.statusline" = { bg = "bg", fg = "fg" }
+"ui.statusline.inactive" = { bg = "bg", fg = "fg" }
+"ui.popup" = { bg = "bg", fg = "fg" }
+"ui.popup.info" = { bg = "bg", fg = "fg" }
+"ui.menu" = { bg = "bg", fg = "fg" }
+"ui.menu.selected" = { bg = "fg", fg = "bg" }
+"ui.help" = { bg = "bg", fg = "fg" }
+"ui.bufferline.active" = { fg = "bg", bg = "fg", modifiers = ["bold"] }
+
+"diagnostic.hint" = { underline = { style = "curl" } }
+"diagnostic.info" = { underline = { style = "curl" } }
+"diagnostic.warning" = { underline = { style = "curl" } }
+"diagnostic.error" = { underline = { style = "curl" } }
+
+# syntax
+"comment" = "fg"
+"constant" = "fg"
+"string" = "fg"
+"type" = "fg"
+"keyword" = { fg = "fg", modifiers = ["bold"] }
+"function" = "fg"
+"variable" = "fg"
+"operator" = "fg"
+"punctuation" = "fg"
+"special" = "fg"
+
+[palette]
+"bg" = "#000000"
+"fg" = "#ffffff"
