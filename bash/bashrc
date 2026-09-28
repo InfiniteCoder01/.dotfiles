@@ -1,0 +1,29 @@
+# Put history where it belongs
+mkdir -p "$XDG_STATE_HOME"/bash
+export HISTFILE="$XDG_STATE_HOME"/bash/history 
+
+export PATH="$PATH:$CARGO_HOME/bin"
+export EDITOR="hx"
+export VISUAL="$EDITOR"
+
+function y() {
+	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+	command rm -f -- "$tmp"
+}
+
+alias flake_new="wget https://gist.githubusercontent.com/InfiniteCoder01/e3b8f14405114a7cff1618d807612545/raw/flake.nix -O flake.nix"
+
+alias x="eza --icons always"
+alias xa="eza --icons always --all"
+alias xl="eza --icons always --long"
+alias xla="eza --icons always --long --all"
+alias xt="eza --icons always --tree"
+alias xta="eza --icons always --tree --all"
+
+eval "$(starship init bash)"
+enable flyline 2>/dev/null || enable -f "/home/infinitecoder/.local/lib/libflyline.so" flyline
+
+eval "$(zoxide init bash)"

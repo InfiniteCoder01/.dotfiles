@@ -29,7 +29,17 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_zen;
   boot.tmp.cleanOnBoot = true;
-  boot.kernelParams = [ "module_blacklist=nvidia" ];
+  # services.auto-cpufreq.enable = true;
+  services.tlp.enable = true;
+  services.tlp.settings = {
+    RUNTIME_PM_DRIVER_DENYLIST = "mei_me nouveau radeon xhci_hcd";
+    AHCI_RUNTIME_PM_ON_BAT = "on";
+  };
+  boot.kernelParams = [
+    "module_blacklist=nvidia"
+    "amd_pstate=active"
+    "mitigations=off"
+  ];
 
   # Networking
   networking.hostName = hostname;
@@ -45,6 +55,7 @@
 
   # GPU
   services.xserver.videoDrivers = ["modesetting" "amdgpu" "nvidia"];
+  boot.blacklistedKernelModules = [ "nvidia" "nvidia_drm" "nvidia_modeset" "nouveau" ];
   hardware = {
     graphics = {
       enable = true;
@@ -62,19 +73,11 @@
       nvidiaSettings = true;
       package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
       prime = {
-        sync.enable = true;
+        offload.enable = true;
+        offload.enableOffloadCmd = true;
         nvidiaBusId = "PCI:1:0:0";
         amdgpuBusId = "PCI:4:0:0";
       };
-    };
-  };
-
-  specialisation.on-the-go.configuration = {
-    system.nixos.tags = [ "on-the-go" ];
-    hardware.nvidia = {
-      prime.offload.enable = lib.mkForce true;
-      prime.offload.enableOffloadCmd = lib.mkForce true;
-      prime.sync.enable = lib.mkForce false;
     };
   };
 
@@ -102,7 +105,6 @@
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     stdenv.cc.cc zlib zstd openssl
-    linuxPackages.nvidia_x11
   ];
 
 
@@ -122,7 +124,7 @@
   users.users.infinitecoder = {
     isNormalUser = true;
     description = "InfiniteCoder";
-    extraGroups = [ "networkmanager" "wheel" "dialout" "plugdev" "docker" "uinput" ];
+    extraGroups = [ "networkmanager" "wheel" "dialout" "plugdev" "uinput" ];
     packages = with pkgs; [ udiskie ];
   };
 

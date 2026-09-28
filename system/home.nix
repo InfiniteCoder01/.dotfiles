@@ -42,7 +42,6 @@
     # IDE
     helix
     vscode
-    arduino-ide
     platformio
     simulide
     cloc
@@ -87,17 +86,10 @@
 
     steam-run
     appimage-run
-
-    opencode
   ];
 
   environment.sessionVariables = {
     JAVA_HOME = "${pkgs.javaPackages.compiler.openjdk25}";
-  };
-
-  services.ollama = {
-    enable = true;
-    package = pkgs.unstable.ollama;
   };
 
   programs.obs-studio = {
@@ -116,7 +108,7 @@
   services.udisks2.enable = true;
   programs.steam.enable = true;
   services.flatpak.enable = true;
-  virtualisation.docker.enable = true;
+  virtualisation.podman.enable = true;
 
   services.kanata = {
     enable = true;
@@ -141,7 +133,4 @@
     commit-mono
     profont
   ];
-
-  # Shells
-  users.users.infinitecoder.shell = "/home/infinitecoder/.dotfiles/xonsh/venv/bin/xonsh";
 }

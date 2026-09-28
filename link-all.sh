@@ -9,6 +9,7 @@
 ./link.sh ~/.config/starship.toml starship/starship.toml
 ./link.sh ~/.config/xonsh xonsh
 ./link.sh ~/.config/tmux tmux
+./link.sh ~/.bashrc bash/bashrc
 
 # ZSH
 ./link.sh ~/.zshrc zsh/.zshrc
