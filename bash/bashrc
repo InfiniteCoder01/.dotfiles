@@ -2,7 +2,7 @@
 mkdir -p "$XDG_STATE_HOME"/bash
 export HISTFILE="$XDG_STATE_HOME"/bash/history 
 
-export PATH="$PATH:$CARGO_HOME/bin"
+export PATH="$CARGO_HOME/bin:$HOME/.cache/.bun/bin:$HOME/py/bin:$PATH"
 export EDITOR="hx"
 export VISUAL="$EDITOR"
 

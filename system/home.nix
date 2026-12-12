@@ -38,13 +38,18 @@
     lazygit
     git
     gh
+    miktex
 
     # IDE
     helix
     vscode
     platformio
+    arduino-cli
+    avrdude
     simulide
     cloc
+
+    drawio
 
     # home
     firefox
@@ -84,8 +89,10 @@
     nil
     (python3.withPackages (ps: with ps; [ numpy ])) pyright ruff
 
+    gamescope
     steam-run
     appimage-run
+    wineWow64Packages.waylandFull
   ];
 
   environment.sessionVariables = {

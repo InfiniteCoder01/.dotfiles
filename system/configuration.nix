@@ -4,19 +4,19 @@
 
   nix = {
     registry.nixpkgs.flake = nixpkgs;
-    settings = {
-      substituters = [
-        "https://cache.nixos.org/"
-        "https://nix-community.cachix.org"
-        "https://llama-cpp.cachix.org"
-        # "https://cache.nixos-cuda.org"
-      ];
-      trusted-public-keys = [
-        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        "llama-cpp.cachix.org-1:H75X+w83wUKTIPSO1KWy9ADUrzThyGs8P5tmAbkWhQc="
-        # "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-      ];
-    };
+    # settings = {
+    #   substituters = [
+    #     "https://cache.nixos.org/"
+    #     "https://nix-community.cachix.org"
+    #     "https://llama-cpp.cachix.org"
+    #     # "https://cache.nixos-cuda.org"
+    #   ];
+    #   trusted-public-keys = [
+    #     "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    #     "llama-cpp.cachix.org-1:H75X+w83wUKTIPSO1KWy9ADUrzThyGs8P5tmAbkWhQc="
+    #     # "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+    #   ];
+    # };
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -24,22 +24,16 @@
   # Bootloader.
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "nodev";
-  boot.loader.grub.useOSProber = true;
+  # boot.loader.grub.useOSProber = true;
   boot.loader.grub.efiSupport = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_zen;
   boot.tmp.cleanOnBoot = true;
-  # services.auto-cpufreq.enable = true;
   services.tlp.enable = true;
   services.tlp.settings = {
-    RUNTIME_PM_DRIVER_DENYLIST = "mei_me nouveau radeon xhci_hcd";
+    RUNTIME_PM_DRIVER_DENYLIST = "xhci_hcd";
     AHCI_RUNTIME_PM_ON_BAT = "on";
   };
-  boot.kernelParams = [
-    "module_blacklist=nvidia"
-    "amd_pstate=active"
-    "mitigations=off"
-  ];
 
   # Networking
   networking.hostName = hostname;
@@ -55,30 +49,28 @@
 
   # GPU
   services.xserver.videoDrivers = ["modesetting" "amdgpu" "nvidia"];
-  boot.blacklistedKernelModules = [ "nvidia" "nvidia_drm" "nvidia_modeset" "nouveau" ];
+  boot.kernelParams = [
+    "amd_pstate=passive"
+    "mitigations=off"
+  ];
+
   hardware = {
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
+    graphics.enable = true;
     amdgpu.initrd.enable = true;
     nvidia = {
+      branch = "legacy_580";
       open = false;
-      modesetting.enable = false;
-      powerManagement = {
-        enable = true;
-        finegrained = false;
-      };
-      dynamicBoost.enable = true;
-      nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+      modesetting.enable = true;
       prime = {
         offload.enable = true;
-        offload.enableOffloadCmd = true;
         nvidiaBusId = "PCI:1:0:0";
         amdgpuBusId = "PCI:4:0:0";
       };
     };
+  };
+
+  specialisation.on-the-go.configuration = {
+    services.xserver.videoDrivers = lib.mkForce ["modesetting" "amdgpu"];
   };
 
   # l10n & i18n

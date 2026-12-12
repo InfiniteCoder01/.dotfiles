@@ -5,7 +5,7 @@ wakatime = { command = "wakatime-ls" }
 steel-language-server = { command = "steel-language-server" }
 pyright = { command = "pyright-langserver", args = ["--stdio"] }
 asm-lsp = { command = "asm-lsp" }
-rust-analyzer = { config = { rustc.source = "discover" } }
+# rust-analyzer.config.rustc.source = "discover"
 jdtls = { command = "jdtls-wrapper" }
 
 # [language-server.jdtls.config]

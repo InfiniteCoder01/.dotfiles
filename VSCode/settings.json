@@ -1,6 +1,4 @@
 {
-    // "editor.scrollbar.horizontal": "hidden",
-    "editor.scrollbar.vertical": "hidden",
     "editor.hideCursorInOverviewRuler": true,
     "editor.inlayHints.enabled": "off",
     "security.workspace.trust.untrustedFiles": "open",
@@ -59,5 +57,25 @@
     "apklab.smaliLspPath": "/home/infinitecoder/.apklab/smali-lsp-1.5.0.jar",
     "apklab.apktoolPath": "/home/infinitecoder/.apklab/apktool_3.0.2.jar",
     "apklab.jadxDirPath": "/home/infinitecoder/.apklab/jadx-1.5.6",
+    "chat.byokUtilityModelDefault": "mainAgent",
+    "chat.agentHost.byokModels.enabled": true,
+    "workbench.editor.useModal": "some",
+    "chat.editor.localAgent.enabled": true,
+    "chat.defaultToCopilotHarness": false,
+    "chat.editor.preferCopilotHarness": false,
+    "terminal.integrated.commandsToSkipShell": [
+        "kilo-code.new.agentManagerOpen",
+        "kilo-code.new.agentManager.showTerminal",
+        "kilo-code.new.agentManager.previousTerminal",
+        "kilo-code.new.agentManager.nextTerminal"
+    ],
+    "kilo-code.new.agentWorkStyle": "skipped",
+    "kilo-code.new.showTaskTimeline": false,
+    "kilo-code.new.autoApprove.enabled": false,
+    "terminal.integrated.enableImages": true,
+    "terminal.integrated.enableVisualBell": true,
+    "terminal.integrated.stickyScroll.enabled": false,
+    "kilo-code.new.autocomplete.enableAutoTrigger": false,
+    "terminal.integrated.suggest.enabled": false,
     // "platformio-ide.useBuiltinPIOCore": false,
 }
